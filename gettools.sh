@@ -56,9 +56,6 @@ download_and_unzip() {
   echo "Downloading ${zip_name}..." 1>&2
   if wget "$url" && sudo unzip -o -q "$zip_name" -d "$dest_dir" > /dev/null 2>&1 && rm -f "$zip_name"; then
     echo "${GREEN}${zip_name} installed.${NC}" 1>&2
-    echo "making alias for mftecmd and adding to ~/.bashrc"
-    echo "alias mftecmd='dotnet /opt/MFTEcmd/MFTECmd.dll'" >> ~/.bashrc
-    source ~/.bashrc  
   else
     echo "${RED}ERROR: Couldn't install ${zip_name}.${NC}" 1>&2
   fi

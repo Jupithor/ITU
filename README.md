@@ -35,7 +35,7 @@ Verify that your downloads was successful
 
 Make sure it matches the checksum from the 001Evidence.001.txt
 
-    cat 001Evidence.001.txt | grep -i "md5"
+    grep -i "md5" 001Evidence.001.txt 
 
 ### 2 Mount evidence
 #### 2.1 Check filesystem type
@@ -46,10 +46,10 @@ Make sure it matches the checksum from the 001Evidence.001.txt
 ro (read only),  
 show_sys_files (system files),  
 streams_interface=windows (alternate data streams)  
-$type is the filesystem type that you got from the previous parted command
+<type> is the filesystem type that you got from the previous parted command
 
     sudo mkdir -p /mnt/case/001Evidence
-    sudo mount -t $type -o ro,show_sys_files,streams_interface=windows 001Evidence.001 /mnt/case/001Evidence
+    sudo mount -t <type> -o ro,show_sys_files,streams_interface=windows 001Evidence.001 /mnt/case/001Evidence
 
 Now the evidence is mounted at /mnt/case/001Evidence
 
@@ -66,18 +66,18 @@ Find files based on size.
 replace $size with your actual value.    
 The "c" after the size is for bytes.
 
-    find . -type f -size $sizec 
+    find . -type f -size <size>c 
 
 Check out "man find" on how to do logical negation.
 
 To count the number of files named $name.  
-remember wildcards (\*) before and after if you are searching for something that contains \"\*\$name\*\".
+remember wildcards (\*) before and after if you are searching for something that contains \"\*\<name>\*\".
 
-    find . -type f -iname "*$name*" | wc -l
+    find . -type f -iname "*<name>*" | wc -l
 
 To look for files that are not of certain type where $string is the type.
 
-    file * | grep -v $string
+    file * | grep -v <string>
 
 ### 4 Analyze $MFT 
 
@@ -86,13 +86,13 @@ To look for files that are not of certain type where $string is the type.
 Use mftecmd to analyze the $MFT
 $MFT is the path to MFT in your mounted evidence
 
-    mftecmd -f $MFT --csv ~/analysedmft
+    mftecmd -f '$MFT' --csv ~/analyzedmft
 
 Open the output with your favorite csv viewer.
 
     Tablecruncher ~/analyzedmft/<date>MFTE_output.csv
 
-#### 4.1 Recovering deleted files 
+#### 4.2 Recovering deleted files 
 
 Use fls and icat to extract the deleted file  
 (check man fls for flag to see only deleted files)
@@ -101,7 +101,7 @@ Use fls and icat to extract the deleted file
 
 This will show you the inode for the file.  Is it the digits right before the filename.
 Output example:  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1node nr. here  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;inode nr. here  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;v  
 
