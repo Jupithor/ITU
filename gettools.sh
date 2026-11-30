@@ -21,7 +21,7 @@ fi
 echo "--------------------------------------------------------------------------------------------"
 echo "We need to install both .NET8 and .NET9"
 echo "Adding microsoft package to repo"
-wget https://packages.microsoft.com/config/debian/12/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
+wget https://packages.microsoft.com/config/debian/13/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
 sudo dpkg -i packages-microsoft-prod.deb
 rm packages-microsoft-prod.deb
 sudo apt-get update && \
@@ -38,6 +38,13 @@ echo ".NET9  is installed";
 else
 echo "Installing .NET9"
 sudo apt-get install -y dotnet-sdk-9.0
+fi
+echo "Checking for .NET10."
+if dpkg -s dotnet-sdk-10.0  &>/dev/null; then
+echo ".NET10  is installed";
+else
+echo "Installing .NET10"
+sudo apt-get install -y dotnet-sdk-10.0
 fi
 
 # Download a zip file, unzip into a destination, and remove the zip
