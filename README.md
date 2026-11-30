@@ -35,7 +35,7 @@ Verify that your downloads was successful
 
 Make sure it matches the checksum from the 001Evidence.001.txt
 
-    cat 001Evidence.001.txt | grep md5
+    cat 001Evidence.001.txt | grep -i "md5"
 
 ### 2 Mount evidence
 #### 2.1 Check filesystem type
@@ -73,7 +73,7 @@ Check out "man find" on how to do logical negation.
 To count the number of files named $name.  
 remember wildcards (\*) before and after if you are searching for something that contains \"\*\$name\*\".
 
-    find . -type -f -iname "*$name*" | wc -l
+    find . -type f -iname "*$name*" | wc -l
 
 To look for files that are not of certain type where $string is the type.
 
